@@ -174,10 +174,11 @@
 .login-guide li > span { display: grid; width: 27px; height: 27px; flex: 0 0 27px; place-items: center; border-radius: 50%; background: var(--orange); color: #fff; font-size: 12px; font-weight: 700; }
 .login-guide li p { margin: 4px 0 0; line-height: 1.45; }
 .script-status { display: grid; grid-template-columns: 1fr 190px; gap: 30px; align-items: center; }
-.script-status figure { margin: 0; text-align: center; }
+.script-status figure { display: flex; margin: 0; align-items: center; flex-direction: column; text-align: center; }
 .script-status .permission-images { display: block; margin: 0; }
-.script-status img { width: auto !important; max-width: 100%; height: auto; max-height: 180px; padding: 20px; background: var(--paper); object-fit: contain; }
-.script-status figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.script-status img { align-self: center; width: auto !important; max-width: 100%; height: auto; max-height: 180px; padding: 20px; background: var(--paper); object-fit: contain; }
+.script-status figure.permission-images > img { align-self: center; flex: 0 0 auto; width: auto !important; max-width: none; margin-inline: auto; }
+.script-status figcaption { align-self: stretch; margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 
 @media(max-width:600px) {
     .login-guide, .script-status { padding: 24px 18px; }
