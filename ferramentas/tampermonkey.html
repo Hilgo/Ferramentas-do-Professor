@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça e instale códigos Tampermonkey que ajudam em tarefas docentes, com instruções de uso e atualização.">
     <title>Scripts para o navegador | Ferramentas do Professor</title>
     <link rel="icon" type="image/png" href="../assets/icons/Icone Ferramentas do Professor.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../site.css">
     <link rel="stylesheet" href="../detalhes.css">
     <style>
         .install-guide {
@@ -207,6 +209,18 @@
             <p>O <strong>Tampermonkey</strong> é uma extensão gratuita que permite instalar e executar
                 <strong>scripts</strong>. Scripts são pequenos códigos, criados para realizar uma tarefa específica
                 automaticamente ou melhorar uma página. Aqui, eles ajudam em tarefas da rotina docente.</p>
+        </section>
+        <section class="script-status" aria-labelledby="status-title">
+            <div>
+                <p class="eyebrow">CONFIRMAÇÃO</p>
+                <h2 id="status-title">Como saber se o código está funcionando?</h2>
+                <p>Quando um código é identificado na página atual, o ícone do Tampermonkey exibe uma notificação vermelha com um número. Isso indica que há um código para ser executado naquela página e que ele foi carregado.</p>
+                <p>Se essa notificação não aparecer, recarregue a página do navegador. Se o problema continuar, entre em contato pelo <a href="mailto:lucasstabile@professor.educacao.sp.gov.br">e-mail</a>.</p>
+            </div>
+            <figure class="permission-images width-auto">
+                <img src="../assets/Script%20Identificado.png" alt="Ícone do Tampermonkey com uma notificação vermelha de número um, indicando que um código foi identificado na página">
+                <figcaption>A notificação vermelha indica que há um código identificado na página.</figcaption>
+            </figure>
         </section>
         <section class="install-guide">
             <h2>Como instalar em 4 passos</h2>
@@ -410,7 +424,15 @@
                 href="https://github.com/Hilgo/Scripts-Tampermonkey" target="_blank" rel="noopener">Ver todos os códigos
                 e o projeto no GitHub ↗</a></p>
     </main>
-    <footer></footer>
+    <footer class="site-footer" aria-label="Contato">
+        <div>
+            <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a>
+            <p>Projetos abertos para apoiar quem ensina.</p>
+            <a class="footer-support-link" href="#pix-support">☕ Apoiar o projeto</a>
+        </div>
+        <div><p class="footer-title">PERFIS</p><div class="footer-links"><a href="https://github.com/Hilgo/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/lucas-palma-stabile" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+        <div><p class="footer-title">CONTATO</p><div class="footer-links"><a href="mailto:lucasstabile@professor.educacao.sp.gov.br">lucasstabile@professor.educacao.sp.gov.br</a></div></div>
+    </footer>
     <script src="../script.js"></script>
 </body>
 

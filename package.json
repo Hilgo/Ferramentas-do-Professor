@@ -1,0 +1,13 @@
+{
+  "name": "ferramentas-do-professor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site estático que reúne ferramentas para a rotina docente.",
+  "scripts": {
+    "check": "node --check script.js && node scripts/check-site.mjs",
+    "serve": "python -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

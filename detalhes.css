@@ -75,20 +75,20 @@
 .back {
     position: fixed;
     right: 24px;
-    bottom: 24px;
-    z-index: 20;
+    bottom: 82px;
+    z-index: 30;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     font-size: 14px;
-    color: var(--cream);
-    background: var(--ink);
-    border: 1px solid rgba(255, 255, 255, .18);
+    color: #fff;
+    background: #315657;
+    border: 2px solid var(--yellow);
     border-radius: 999px;
     padding: 12px 16px;
     text-decoration: none;
     font-weight: 700;
-    box-shadow: 0 14px 30px rgba(25, 58, 59, .2);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .3), 0 14px 30px rgba(0, 0, 0, .3);
     transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
 
@@ -96,7 +96,7 @@
 .back:focus-visible {
     transform: translateY(-2px);
     box-shadow: 0 18px 36px rgba(25, 58, 59, .22);
-    background: #263f40;
+    background: #3d696a;
 }
 
 .zoomable-image {
@@ -158,7 +158,29 @@
 
     .back {
         right: 16px;
-        bottom: 16px;
+        bottom: 78px;
         padding: 10px 14px;
     }
+}
+
+.hosting-notice { margin-top: 28px; padding: 20px 22px; border-left: 4px solid var(--yellow); background: #fff1d0; }
+.hosting-notice strong { font-size: 16px; }
+.hosting-notice p { margin: 8px 0 0; color: var(--ink); line-height: 1.55; }
+.login-guide, .script-status { margin-top: 45px; padding: 30px; background: #d8ebe2; }
+.login-guide h2, .script-status h2 { margin: 0 0 13px; font: 700 30px/1.08 Fraunces, serif; letter-spacing: -.04em; }
+.login-guide > p:not(.eyebrow), .script-status p { margin: 10px 0; line-height: 1.55; }
+.login-guide ol { display: grid; gap: 12px; margin: 23px 0 0; padding: 0; list-style: none; }
+.login-guide li { display: flex; gap: 14px; padding-top: 13px; border-top: 1px solid #bcd4ca; }
+.login-guide li > span { display: grid; width: 27px; height: 27px; flex: 0 0 27px; place-items: center; border-radius: 50%; background: var(--orange); color: #fff; font-size: 12px; font-weight: 700; }
+.login-guide li p { margin: 4px 0 0; line-height: 1.45; }
+.script-status { display: grid; grid-template-columns: 1fr 190px; gap: 30px; align-items: center; }
+.script-status figure { margin: 0; text-align: center; }
+.script-status .permission-images { display: block; margin: 0; }
+.script-status img { width: auto !important; max-width: 100%; height: auto; max-height: 180px; padding: 20px; background: var(--paper); object-fit: contain; }
+.script-status figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.35; }
+
+@media(max-width:600px) {
+    .login-guide, .script-status { padding: 24px 18px; }
+    .script-status { grid-template-columns: 1fr; }
+    .script-status .permission-images { max-width: 210px; margin: auto; }
 }

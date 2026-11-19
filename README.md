@@ -1,95 +1,70 @@
 # Ferramentas do Professor
 
-Este é um projeto pessoal desenvolvido para centralizar as ferramentas que foram criadas ao longo do tempo após atuar como professor de Ensino Médio Técnico na Rede Estadual. A ideia é compartilhar com outros professores soluções práticas que ajudam no dia a dia escolar, reduzindo tarefas repetitivas e tornando a rotina mais eficiente.
+Projeto pessoal de Lucas Palma Stabile para apresentar ferramentas gratuitas e independentes, criadas a partir de necessidades do cotidiano docente. A proposta é reduzir tarefas repetitivas de organização, planejamento e acompanhamento dos estudantes.
 
-## Visão geral
+O site é uma página estática, sem framework ou processo de compilação. Está publicado em [ferramentas-do-professor.onrender.com](https://ferramentas-do-professor.onrender.com/).
 
-Este repositório reúne um site estático com uma página inicial e páginas dedicadas a diferentes recursos voltados ao cotidiano escolar. A proposta é reunir, em um único lugar, ferramentas úteis para organização, planejamento e apoio administrativo da prática docente, com foco em simplicidade, acessibilidade e uso real na sala de aula.
+> As ferramentas não possuem vínculo oficial com a Secretaria da Educação ou com qualquer órgão governamental.
 
-O site está publicado em: https://ferramentas-do-professor.onrender.com/
+## Recursos
 
-> As ferramentas não possuem nenhum vínculo oficial com a Secretaria da Educação ou com qualquer órgão governamental.
+- **Scripts para o navegador:** códigos Tampermonkey que adicionam melhorias e automações a páginas usadas na rotina escolar. A página inclui instalação, permissões, atualização e exemplos ilustrados.
+- **Pendências de atividades:** organiza relatórios de conclusão da Educação Profissional para ajudar a identificar o que ainda precisa de acompanhamento. [Abrir ferramenta](https://pendencias-atividades.onrender.com/).
+- **Planejamento semanal:** auxilia a organizar uma base de planejamento para o Ensino Médio Técnico. [Abrir ferramenta](https://automatizar-planejamento-de-aula.onrender.com/).
 
-## Ferramentas disponíveis
-
-### 1. Scripts para o dia a dia
-
-Códigos para navegador usando Tampermonkey, com melhorias de navegação e automações simples em plataformas e sistemas usados na rotina escolar.
-
-### 2. Pendências de atividades
-
-Ferramenta para acompanhar atividades pendentes e facilitar a conferência do que ainda precisa ser revisado.
-
-### 3. Planejamento de aula
-
-Recurso para apoiar o processo de organização e estruturação do planejamento docente.
-
-## Estrutura do projeto
+## Estrutura
 
 ```text
 .
-├── assets/
-│   └── icons/
-├── docs/
-│   ├── atividades/
-│   ├── planejamento/
-│   └── tampermonkey/
-├── ferramentas/
-│   ├── atividades.html
-│   ├── planejamento.html
-│   └── tampermonkey.html
-├── detalhes.css
-├── index.html
-├── README.md
-├── script.js
-├── style.css
-└── .git/
+├── assets/                 # Imagens, ícones e QR code
+├── ferramentas/            # Páginas de apresentação dos recursos
+├── scripts/check-site.mjs  # Verificações estáticas do projeto
+├── AGENTS.md               # Diretrizes de contribuição e manutenção
+├── index.html              # Página inicial
+├── style.css               # Estilos da página inicial
+├── detalhes.css            # Estilos das páginas de ferramentas
+├── site.css                # Componentes compartilhados e acessibilidade
+├── script.js               # Interações progressivas do site
+├── package.json            # Comandos locais, sem dependências de runtime
+└── LICENSE                 # Licença MIT
 ```
 
-## Como executar localmente
+## Executar localmente
 
-Como o projeto é um site estático, não há etapa de build nem dependências externas para instalação.
-
-### Opção 1: abrir diretamente no navegador
-
-- Abra o arquivo `index.html` em qualquer navegador moderno.
-
-### Opção 2: rodar um servidor local
-
-No diretório raiz do projeto, execute:
+É possível abrir `index.html` diretamente no navegador. Para testar como um site servido localmente, use Python:
 
 ```bash
 python -m http.server 8000
 ```
 
-Depois acesse:
+Depois, visite `http://localhost:8000`.
 
-```text
-http://localhost:8000
+Se tiver Node.js 20 ou superior instalado, também pode iniciar o servidor com:
+
+```bash
+npm run serve
 ```
 
-## Tecnologias utilizadas
+## Verificações
 
-- HTML
-- CSS
-- JavaScript
-- Acessibilidade com ajustes de contraste e tamanho de fonte
+Com Node.js 20 ou superior, execute:
 
-## Observações
+```bash
+npm run check
+```
 
-- O projeto foi desenvolvido para uso educacional e prático.
-- As ferramentas são independentes e podem ser adaptadas conforme a necessidade da escola ou do professor.
-- O conteúdo foi pensado para ser simples, rápido de usar e fácil de manter.
+O comando verifica a sintaxe do JavaScript, a estrutura básica das páginas HTML, textos alternativos e referências locais a arquivos.
 
-## Licença
+## Acessibilidade e manutenção
 
-Este projeto está licenciado sob a licença MIT.
+As páginas usam HTML semântico, controles de contraste e tamanho de texto, foco visível, suporte a teclado, ampliação de imagens e respeito à preferência por movimento reduzido. O conteúdo essencial — incluindo navegação, instruções e contatos — permanece disponível no HTML mesmo quando o JavaScript está desativado.
 
-A licença MIT permite uso, cópia, modificação, fusão, publicação, distribuição, sublicenciamento e/ou venda de cópias do software, desde que a licença e o aviso de copyright sejam incluídos em todas as cópias ou partes substanciais do software.
+Consulte [AGENTS.md](AGENTS.md) antes de alterar o projeto. Ele registra convenções de acessibilidade, segurança, estrutura e revisão.
 
-Para mais detalhes, consulte o arquivo LICENSE ou a própria licença MIT original.
+## Licença e contato
 
-## Contato
+O projeto está sob a licença MIT; consulte [LICENSE](LICENSE).
 
-- LinkedIn: https://www.linkedin.com/in/lucas-palma-stabile
-- E-mail: lucasstabile@professor.educacao.sp.gov.br
+- GitHub: [github.com/Hilgo](https://github.com/Hilgo/)
+- LinkedIn: [Lucas Palma Stabile](https://www.linkedin.com/in/lucas-palma-stabile)
+- E-mail: [lucasstabile@professor.educacao.sp.gov.br](mailto:lucasstabile@professor.educacao.sp.gov.br)
