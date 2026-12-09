@@ -1,5 +1,7 @@
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('#menu');
+const toolMenu = document.querySelector('.nav-dropdown');
+const toolMenuToggle = document.querySelector('.nav-dropdown-toggle');
 const storage = {
   get(key, fallback) {
     try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
@@ -13,10 +15,47 @@ menuButton?.addEventListener('click', () => {
   const isOpen = menu?.classList.toggle('is-open') ?? false;
   menuButton.setAttribute('aria-expanded', String(isOpen));
 });
+menuButton?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !menu?.classList.contains('is-open')) return;
+  event.preventDefault();
+  menu.classList.remove('is-open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  toolMenu?.classList.remove('is-open');
+  toolMenuToggle?.setAttribute('aria-expanded', 'false');
+});
 menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
   menu.classList.remove('is-open');
   menuButton?.setAttribute('aria-expanded', 'false');
+  toolMenu?.classList.remove('is-open');
+  toolMenuToggle?.setAttribute('aria-expanded', 'false');
 }));
+
+const closeToolMenu = (restoreFocus = false) => {
+  toolMenu?.classList.remove('is-open');
+  toolMenuToggle?.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) toolMenuToggle?.focus();
+};
+toolMenuToggle?.addEventListener('click', () => {
+  const isOpen = toolMenu?.classList.toggle('is-open') ?? false;
+  toolMenuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+document.addEventListener('click', (event) => {
+  if (toolMenu && !toolMenu.contains(event.target)) closeToolMenu();
+});
+toolMenu?.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    event.stopPropagation();
+    closeToolMenu(true);
+  }
+});
+menu?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return;
+  event.preventDefault();
+  menu.classList.remove('is-open');
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.focus();
+});
 
 const expandDisclosureTarget = (hash) => {
   if (!hash?.startsWith('#')) return;
@@ -114,6 +153,18 @@ controls?.addEventListener('click', (event) => {
   }
 });
 
+const floatingSupportLinks = [...document.querySelectorAll('.floating-support-link')];
+const footer = document.querySelector('.site-footer');
+const updateFloatingSupportVisibility = () => {
+  const footerRect = footer?.getBoundingClientRect();
+  const footerIsVisible = footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0;
+  const shouldShow = window.scrollY > 400 && !footerIsVisible;
+  floatingSupportLinks.forEach((link) => { link.hidden = !shouldShow; });
+};
+window.addEventListener('scroll', updateFloatingSupportVisibility, { passive: true });
+window.addEventListener('resize', updateFloatingSupportVisibility);
+updateFloatingSupportVisibility();
+
 const closeDialog = (dialog, trigger) => {
   dialog.close();
   dialog.remove();
@@ -183,8 +234,3 @@ backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 's
 const updateBackToTop = () => backToTop.classList.toggle('is-visible', window.scrollY > 240);
 window.addEventListener('scroll', updateBackToTop, { passive: true });
 updateBackToTop();
-
-const footer = document.querySelector('.site-footer');
-if (footer && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => document.body.classList.toggle('footer-in-view', entry.isIntersecting), { threshold: 0.05 }).observe(footer);
-}

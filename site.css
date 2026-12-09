@@ -10,6 +10,9 @@
 .footer-links a:hover, .footer-links a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .footer-support-link { display: inline-flex; margin-top: 16px; align-items: center; padding: 11px 16px; border: 1px solid rgba(25, 58, 59, .3); border-radius: 999px; background: var(--yellow); color: var(--ink) !important; font-size: 14px !important; font-weight: 700; text-decoration: none !important; box-shadow: 0 12px 26px rgba(25, 58, 59, .18); transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
 .footer-support-link:hover, .footer-support-link:focus-visible { background: #f1c75f; box-shadow: 0 16px 30px rgba(25, 58, 59, .24); transform: translateY(-3px); }
+.floating-support-link { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 11; margin: 0; background-color: var(--yellow); background-color: color-mix(in srgb, var(--yellow) 82%, transparent); box-shadow: 0 8px 24px rgba(0, 0, 0, .3); transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.floating-support-link:hover, .floating-support-link:focus-visible { background-color: var(--yellow); }
+.floating-support-link[hidden] { display: none; }
 
 .pix-dialog { width: min(92vw, 460px); padding: 0; border: 0; background: var(--paper); color: var(--ink); box-shadow: 0 20px 70px rgba(0, 0, 0, .28); }
 .pix-dialog::backdrop, .image-dialog::backdrop { background: rgba(18, 38, 34, .72); }
@@ -33,5 +36,5 @@
 
 @media (max-width: 720px) { .site-footer { padding: 45px 24px; grid-template-columns: 1fr; gap: 28px; } }
 @media (min-width: 721px) and (max-width: 1000px) { .site-footer { grid-template-columns: minmax(210px, 1fr) minmax(120px, .65fr) minmax(260px, 1.2fr); gap: 22px; } }
-@media (max-width: 600px) { .back-to-top { right: 16px; bottom: 16px; } }
+@media (max-width: 600px) { .back-to-top { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); } .floating-support-link { left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); padding: 10px 13px; font-size: 13px !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }

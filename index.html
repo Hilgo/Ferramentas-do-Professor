@@ -72,14 +72,22 @@
     </a>
     <div class="header-actions">
       <div class="accessibility-controls" role="group" aria-label="Opções de acessibilidade">
-        <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto">A−</button>
-        <button type="button" data-font="increase" aria-label="Aumentar tamanho do texto">A+</button>
-        <button type="button" data-contrast aria-pressed="false">Alto contraste</button>
+        <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto" title="Diminui a fonte da página">A−</button>
+        <button type="button" data-font="increase" aria-label="Aumentar tamanho do texto" title="Aumenta a fonte da página">A+</button>
+        <button type="button" data-contrast aria-label="Aumentar o contraste para melhor visualização da página" title="Aumenta o contraste para melhor visualização da página" aria-pressed="false">Alto contraste</button>
       </div>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
     <nav id="menu" aria-label="Navegação principal">
-      <a href="#ferramentas">Ferramentas</a>
+      <div class="nav-dropdown">
+        <a href="#ferramentas">Ferramentas</a>
+        <button class="nav-dropdown-toggle" type="button" aria-label="Mostrar links diretos para as ferramentas" aria-expanded="false" aria-controls="tool-submenu"><span class="nav-chevron" aria-hidden="true"></span></button>
+        <div class="nav-submenu" id="tool-submenu">
+          <a href="ferramentas/tampermonkey.html">Códigos de automação</a>
+          <a href="ferramentas/atividades.html">Pendências de atividades</a>
+          <a href="ferramentas/planejamento.html">Planejamento semanal</a>
+        </div>
+      </div>
       <a href="#como-usar">Como usar</a>
       <a href="#sobre">Sobre</a>
       <a class="nav-github" href="https://github.com/Hilgo/Ferramentas-do-Professor" target="_blank" rel="noopener">Ver
@@ -215,6 +223,7 @@
       <div class="footer-links"><a href="mailto:lucasstabile@professor.educacao.sp.gov.br">lucasstabile@professor.educacao.sp.gov.br</a></div>
     </div>
   </footer>
+  <a class="footer-support-link floating-support-link" href="#pix-support" hidden>☕ Apoiar o projeto</a>
   <script src="script.js"></script>
 </body>
 

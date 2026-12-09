@@ -265,14 +265,28 @@
     <header class="topbar detail-topbar">
         <a class="brand" href="../index.html"><img class="brand-mark"
                 src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a>
+        <div class="header-actions">
         <div class="accessibility-controls" role="group" aria-label="Opções de acessibilidade">
-            <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto">A−</button>
-            <button type="button" data-font="increase" aria-label="Aumentar tamanho do texto">A+</button>
-            <button type="button" data-contrast aria-pressed="false">Alto contraste</button>
+            <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto" title="Diminui a fonte da página">A−</button>
+            <button type="button" data-font="increase" aria-label="Aumentar tamanho do texto" title="Aumenta a fonte da página">A+</button>
+            <button type="button" data-contrast aria-label="Aumentar o contraste para melhor visualização da página" title="Aumenta o contraste para melhor visualização da página" aria-pressed="false">Alto contraste</button>
         </div>
-        <a class="nav-github" href="https://github.com/Hilgo/Ferramentas-do-Professor" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        </div>
+        <nav id="menu" aria-label="Navegação principal">
+            <div class="nav-dropdown">
+                <a href="../index.html#ferramentas">Ferramentas</a>
+                <button class="nav-dropdown-toggle" type="button" aria-label="Mostrar links diretos para as ferramentas" aria-expanded="false" aria-controls="tool-submenu"><span class="nav-chevron" aria-hidden="true"></span></button>
+                <div class="nav-submenu" id="tool-submenu">
+                    <a href="tampermonkey.html" aria-current="page">Códigos de automação</a>
+                    <a href="atividades.html">Pendências de atividades</a>
+                    <a href="planejamento.html">Planejamento semanal</a>
+                </div>
+            </div>
+            <a class="nav-github" href="https://github.com/Hilgo/Ferramentas-do-Professor" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        </nav>
     </header>
-    <main class="detail"><a class="back" href="../index.html#ferramentas">← Todas as ferramentas</a>
+    <main class="detail">
         <p class="eyebrow">01 · AUTOMAÇÕES PARA PÁGINAS ESCOLARES</p>
         <h1>Mais praticidade nas plataformas da rotina escolar.</h1>
         <p>Estes códigos de automação acrescentam atalhos e melhorias às páginas usadas por professores da rede pública
@@ -292,25 +306,25 @@
                 <article class="script-card" id="lancamento-notas-planilha" tabindex="-1">
                     <h3>Lançar notas por planilha</h3>
                     <p>Para a Sala do Futuro. Insere notas a partir dos nomes e valores copiados de uma planilha.</p>
-                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/lan%C3%A7ar_notas_planilha.user.js">Instalar código de automação ↗</a>
+                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/lan%C3%A7ar_notas_planilha.user.js" target="_blank" rel="noopener">Instalar código de automação ↗</a>
                     <div class="script-card-links"><a class="secondary-link" href="#detalhes-lancamento-notas">Como funciona</a></div>
                 </article>
                 <article class="script-card" id="melhorias-educacao-profissional" tabindex="-1">
                     <h3>Melhorias da Educação Profissional</h3>
                     <p>Para o Ensino Médio Técnico. Cria atalhos e reúne links para relatórios da Educação Profissional.</p>
-                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_navegacao.user.js">Instalar código de automação ↗</a>
+                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_navegacao.user.js" target="_blank" rel="noopener">Instalar código de automação ↗</a>
                     <div class="script-card-links"><a class="secondary-link" href="#detalhes-educacao-profissional">Como funciona</a></div>
                 </article>
                 <article class="script-card" id="download-arvore-materiais" tabindex="-1">
                     <h3>Baixar materiais em lote</h3>
                     <p>Na Árvore de Materiais da plataforma Educação Profissional, permite selecionar vários arquivos e baixá-los juntos em um ZIP.</p>
-                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_arvore_materiais.user.js">Instalar código de automação ↗</a>
+                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_arvore_materiais.user.js" target="_blank" rel="noopener">Instalar código de automação ↗</a>
                     <div class="script-card-links"><a class="secondary-link" href="#detalhes-download-materiais">Como funciona</a></div>
                 </article>
                 <article class="script-card" id="fechamento-avaliacoes" tabindex="-1">
                     <h3>Facilitar o fechamento de avaliações</h3>
                     <p>Na Sala do Futuro, ajuda a arredondar notas durante o fechamento das avaliações.</p>
-                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/melhorias_fechamento.user.js">Instalar código de automação ↗</a>
+                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/melhorias_fechamento.user.js" target="_blank" rel="noopener">Instalar código de automação ↗</a>
                     <div class="script-card-links"><a class="secondary-link" href="#detalhes-fechamento-avaliacoes">Como funciona</a></div>
                 </article>
             </div>
@@ -515,6 +529,7 @@
         <div><p class="footer-title">PERFIS</p><div class="footer-links"><a href="https://github.com/Hilgo/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/lucas-palma-stabile" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
         <div><p class="footer-title">CONTATO</p><div class="footer-links"><a href="mailto:lucasstabile@professor.educacao.sp.gov.br">lucasstabile@professor.educacao.sp.gov.br</a></div></div>
     </footer>
+    <a class="footer-support-link floating-support-link" href="#pix-support" hidden>☕ Apoiar o projeto</a>
     <script src="../script.js"></script>
 </body>
 

@@ -8,17 +8,6 @@
     gap: 20px;
 }
 
-.detail-topbar > .accessibility-controls {
-    grid-column: 2;
-    justify-self: center;
-}
-
-.detail-topbar > .nav-github {
-    grid-column: 3;
-    justify-self: end;
-    white-space: nowrap;
-}
-
 .topbar .nav-github {
     white-space: nowrap;
 }
@@ -82,55 +71,11 @@
 }
 
 .secondary-link:hover,
-.secondary-link:focus-visible,
-.back:hover,
-.back:focus-visible {
+.secondary-link:focus-visible {
     opacity: .9;
     transform: translateY(-1px);
     text-decoration: underline;
     text-underline-offset: 3px;
-}
-
-.back {
-    position: fixed;
-    right: 24px;
-    bottom: 82px;
-    z-index: 10;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    color: #fff;
-    background: #315657;
-    border: 2px solid var(--yellow);
-    border-radius: 999px;
-    padding: 12px 16px;
-    text-decoration: none;
-    font-weight: 700;
-    box-shadow: 0 4px 0 rgba(0, 0, 0, .3), 0 14px 30px rgba(0, 0, 0, .3);
-    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
-}
-
-.back:hover,
-.back:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 36px rgba(25, 58, 59, .22);
-    background: #3d696a;
-}
-
-.high-contrast .back {
-    color: var(--ink);
-    background: var(--yellow);
-    border-color: var(--ink);
-    box-shadow: 0 4px 0 var(--ink), 0 0 0 2px var(--paper);
-}
-
-.high-contrast .back:hover,
-.high-contrast .back:focus-visible {
-    color: var(--ink);
-    background: var(--paper);
-    border-color: var(--ink);
-    box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
 }
 
 .zoomable-image {
@@ -190,35 +135,11 @@
         margin-top: 5px
     }
 
-    .back {
-        right: 16px;
-        bottom: 78px;
-        padding: 10px 14px;
-    }
 }
 
 @media(max-width:720px) {
     .detail-topbar {
         gap: 14px;
-    }
-
-    .detail-topbar > .accessibility-controls {
-        grid-area: accessibility;
-    }
-
-    .detail-topbar > .nav-github {
-        grid-area: action;
-    }
-}
-
-@media(max-width:420px) {
-    .detail-topbar {
-        grid-template-areas: "brand brand" "accessibility accessibility" "project project";
-    }
-
-    .detail-topbar > .nav-github {
-        grid-area: project;
-        justify-self: center;
     }
 }
 

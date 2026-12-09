@@ -119,6 +119,18 @@ footer>a:not(.brand) {
     font-weight: 600
 }
 
+.nav-dropdown { position: relative; display: flex; align-items: center; gap: 3px; }
+.nav-dropdown-toggle { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--ink); cursor: pointer; }
+.nav-chevron { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+.nav-dropdown.is-open .nav-chevron { transform: translateY(2px) rotate(225deg); }
+.nav-dropdown-toggle:hover, .nav-dropdown-toggle:focus-visible, .nav-dropdown.is-open .nav-dropdown-toggle { border-color: #bfd0c9; background: rgba(239, 113, 87, .06); }
+.nav-submenu { position: absolute; top: calc(100% + 12px); left: 0; z-index: 30; display: none; min-width: 230px; padding: 8px; flex-direction: column; gap: 2px; border: 1px solid #d5e0da; border-radius: 10px; background: var(--paper); box-shadow: 0 12px 28px rgba(25, 58, 59, .16); }
+.nav-dropdown.is-open .nav-submenu { display: flex; }
+.nav-submenu a { display: block; padding: 10px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav-submenu a[aria-current="page"] { border-left: 3px solid var(--orange); background: #eaf3ef; font-weight: 700; }
+.nav-submenu a:hover, .nav-submenu a:focus-visible { background: #eaf3ef; text-decoration: underline; text-underline-offset: 3px; }
+.nav-dropdown-toggle:focus-visible, .nav-submenu a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
 .nav-github {
     border: 1px solid #bfd0c9;
     border-radius: 99px;
@@ -698,73 +710,31 @@ footer p {
     box-shadow: none;
 }
 
-@media(max-width:720px) {
-
-    .topbar,
-    footer {
-        padding: 20px
-    }
+@media(max-width:1160px) {
 
     .topbar {
+        padding: 20px;
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas: "brand action" "accessibility accessibility";
         row-gap: 10px;
     }
 
-    .topbar > .brand {
-        grid-area: brand;
-    }
+    .topbar > .brand { grid-area: brand; }
+    .topbar > .header-actions { display: contents; }
+    .topbar .accessibility-controls { grid-area: accessibility; justify-self: center; gap: 3px; }
+    .topbar .accessibility-controls button { padding: 5px 6px; font-size: 11px; }
+    .topbar .menu-button { grid-area: action; justify-self: end; display: block; }
+    nav { display: none; position: absolute; top: 100%; left: 20px; right: 20px; grid-column: auto; justify-self: stretch; padding: 20px; background: var(--paper); box-shadow: 0 10px 25px #193a3b1a; flex-direction: column; align-items: flex-start; z-index: 3; }
+    nav .nav-dropdown { width: 100%; flex-wrap: wrap; }
+    nav .nav-submenu { position: static; flex-basis: 100%; min-width: 0; margin-top: 5px; padding: 5px 0 0 12px; border: 0; border-left: 2px solid #d5e0da; border-radius: 0; background: transparent; box-shadow: none; }
+    nav.is-open { display: flex; }
+    nav .nav-github { max-width: 100%; white-space: nowrap; }
+}
 
-    .topbar > .header-actions {
-        display: contents;
-    }
+@media(max-width:720px) {
 
-    .topbar .accessibility-controls {
-        grid-area: accessibility;
-        justify-self: center;
-    }
-
-    .topbar .menu-button {
-        grid-area: action;
-        justify-self: end;
-    }
-
-    .accessibility-controls {
-        gap: 3px
-    }
-
-    .accessibility-controls button {
-        padding: 5px 6px;
-        font-size: 11px
-    }
-
-    .menu-button {
-        display: block
-    }
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 20px;
-        right: 20px;
-        grid-column: auto;
-        justify-self: stretch;
-        background: var(--paper);
-        padding: 20px;
-        box-shadow: 0 10px 25px #193a3b1a;
-        flex-direction: column;
-        align-items: flex-start;
-        z-index: 3
-    }
-
-    nav.is-open {
-        display: flex
-    }
-
-    nav .nav-github {
-        max-width: 100%;
-        white-space: nowrap;
+    footer {
+        padding: 20px
     }
 
     .hero {

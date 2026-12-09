@@ -53,14 +53,28 @@
     <header class="topbar detail-topbar">
         <a class="brand" href="../index.html"><img class="brand-mark"
                 src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a>
+        <div class="header-actions">
         <div class="accessibility-controls" role="group" aria-label="Opções de acessibilidade">
-            <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto">A−</button>
-            <button type="button" data-font="increase" aria-label="Aumentar tamanho do texto">A+</button>
-            <button type="button" data-contrast aria-pressed="false">Alto contraste</button>
+            <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto" title="Diminui a fonte da página">A−</button>
+            <button type="button" data-font="increase" aria-label="Aumentar tamanho do texto" title="Aumenta a fonte da página">A+</button>
+            <button type="button" data-contrast aria-label="Aumentar o contraste para melhor visualização da página" title="Aumenta o contraste para melhor visualização da página" aria-pressed="false">Alto contraste</button>
         </div>
-        <a class="nav-github" href="https://github.com/Hilgo/Ferramentas-do-Professor" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        </div>
+        <nav id="menu" aria-label="Navegação principal">
+            <div class="nav-dropdown">
+                <a href="../index.html#ferramentas">Ferramentas</a>
+                <button class="nav-dropdown-toggle" type="button" aria-label="Mostrar links diretos para as ferramentas" aria-expanded="false" aria-controls="tool-submenu"><span class="nav-chevron" aria-hidden="true"></span></button>
+                <div class="nav-submenu" id="tool-submenu">
+                    <a href="tampermonkey.html">Códigos de automação</a>
+                    <a href="atividades.html">Pendências de atividades</a>
+                    <a href="planejamento.html" aria-current="page">Planejamento semanal</a>
+                </div>
+            </div>
+            <a class="nav-github" href="https://github.com/Hilgo/Ferramentas-do-Professor" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        </nav>
     </header>
-    <main class="detail"><a class="back" href="../index.html#ferramentas">← Todas as ferramentas</a>
+    <main class="detail">
         <p class="eyebrow">03 · PLANEJAMENTO DE AULA</p>
         <h1>Planejamento semanal para o Ensino Médio Técnico.</h1>
         <p>Essa ferramenta foi pensada para o contexto do <strong>Ensino Médio Técnico</strong>, seguindo os escopos e sequências dos cursos técnicos e organizando o trabalho em uma lógica semanal, como a plataforma da Educação Profissional.</p>
@@ -115,6 +129,7 @@
         <div><p class="footer-title">PERFIS</p><div class="footer-links"><a href="https://github.com/Hilgo/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/lucas-palma-stabile" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
         <div><p class="footer-title">CONTATO</p><div class="footer-links"><a href="mailto:lucasstabile@professor.educacao.sp.gov.br">lucasstabile@professor.educacao.sp.gov.br</a></div></div>
     </footer>
+    <a class="footer-support-link floating-support-link" href="#pix-support" hidden>☕ Apoiar o projeto</a>
     <script src="../script.js"></script>
 </body>
 
