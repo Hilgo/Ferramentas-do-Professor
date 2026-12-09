@@ -47,6 +47,38 @@ footer {
     padding: 24px 32px
 }
 
+.topbar {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #eaf3ef;
+    border-bottom: 1px solid #cbdcd4;
+    box-shadow: 0 4px 16px rgba(25, 58, 59, .08);
+    transition: transform .22s ease;
+}
+
+.topbar.is-hidden {
+    transform: translateY(-100%);
+}
+
+.topbar > .brand {
+    grid-column: 1;
+    justify-self: start;
+}
+
+.topbar > .header-actions {
+    grid-column: 2;
+    justify-self: center;
+}
+
+.topbar > nav {
+    grid-column: 3;
+    justify-self: end;
+}
+
 .brand {
     display: flex;
     align-items: center;
@@ -660,11 +692,41 @@ footer p {
     background: #bdeeff
 }
 
+.high-contrast .topbar {
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+    box-shadow: none;
+}
+
 @media(max-width:720px) {
 
     .topbar,
     footer {
         padding: 20px
+    }
+
+    .topbar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "brand action" "accessibility accessibility";
+        row-gap: 10px;
+    }
+
+    .topbar > .brand {
+        grid-area: brand;
+    }
+
+    .topbar > .header-actions {
+        display: contents;
+    }
+
+    .topbar .accessibility-controls {
+        grid-area: accessibility;
+        justify-self: center;
+    }
+
+    .topbar .menu-button {
+        grid-area: action;
+        justify-self: end;
     }
 
     .accessibility-controls {
@@ -683,9 +745,11 @@ footer p {
     nav {
         display: none;
         position: absolute;
-        top: 72px;
+        top: 100%;
         left: 20px;
         right: 20px;
+        grid-column: auto;
+        justify-self: stretch;
         background: var(--paper);
         padding: 20px;
         box-shadow: 0 10px 25px #193a3b1a;
@@ -696,6 +760,11 @@ footer p {
 
     nav.is-open {
         display: flex
+    }
+
+    nav .nav-github {
+        max-width: 100%;
+        white-space: nowrap;
     }
 
     .hero {

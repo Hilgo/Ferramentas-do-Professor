@@ -70,8 +70,16 @@
 </head>
 
 <body>
-    <header class="topbar"><a class="brand" href="../index.html"><img class="brand-mark"
-                src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a></header>
+    <header class="topbar detail-topbar">
+        <a class="brand" href="../index.html"><img class="brand-mark"
+                src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a>
+        <div class="accessibility-controls" role="group" aria-label="Opções de acessibilidade">
+            <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto">A−</button>
+            <button type="button" data-font="increase" aria-label="Aumentar tamanho do texto">A+</button>
+            <button type="button" data-contrast aria-pressed="false">Alto contraste</button>
+        </div>
+        <a class="nav-github" href="https://github.com/Hilgo/Ferramentas-do-Professor" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+    </header>
     <main class="detail"><a class="back" href="../index.html#ferramentas">← Todas as ferramentas</a>
         <p class="eyebrow">02 · PENDÊNCIAS DE ATIVIDADES</p>
         <h1>Relatórios de pendências da Educação Profissional.</h1>
@@ -83,8 +91,8 @@
                 <h2>Como funciona</h2>
                 <p>Baixe os relatórios CSV da Educação Profissional, nomeie no padrão <strong>Turma_Disciplina_Bimestre</strong>, defina até qual semana analisar e clique em gerar relatórios.</p>
                 <p>O sistema processa os dados e baixa um arquivo compactado com planilhas em Excel das pendências por aluno.</p>
-                <p>O script de melhoria da <a href="tampermonkey.html" target="_blank" rel="noopener">página do Tampermonkey</a> gera esse botão e exporta o arquivo no formato esperado pela ferramenta.</p>
-                <p><a href="https://github.com/Hilgo/Scripts-Tampermonkey#-script-melhorias-de-navega%C3%A7%C3%A3o---educa%C3%A7%C3%A3o-profissional" target="_blank" rel="noopener">Saiba mais sobre o script ↗</a></p>
+                <p>Um código de automação para a <a href="https://educacaoprofissional.educacao.sp.gov.br/" target="_blank" rel="noopener">plataforma Educação Profissional</a>, explicado na <a href="tampermonkey.html#melhorias-educacao-profissional" target="_blank" rel="noopener">página de automações</a>, cria esse botão e exporta o arquivo no formato esperado pela ferramenta.</p>
+                <p><a href="https://github.com/Hilgo/Scripts-Tampermonkey#-script-melhorias-de-navega%C3%A7%C3%A3o---educa%C3%A7%C3%A3o-profissional" target="_blank" rel="noopener">Saiba mais sobre o código de automação ↗</a></p>
             </div>
             <div class="detail-actions"><a class="button button-primary"
                     href="https://pendencias-atividades.onrender.com/" target="_blank" rel="noopener">Abrir pendências
@@ -94,9 +102,9 @@
 
         <section class="image-panel">
             <h2>Botão de exportação do relatório</h2>
-            <p>O script cria um botão direto na página da Educação Profissional para exportar o relatório em CSV no formato que a ferramenta entende.</p>
+            <p>O código de automação cria um botão diretamente na página da Educação Profissional para exportar o relatório em CSV no formato que a ferramenta entende.</p>
             <figure>
-                <img src="../assets/Exemplo%20bot%C3%A3o%20exportar%20relat%C3%B3rio.png" alt="Botão gerado pelo script para exportar relatório em CSV da Educação Profissional" class="zoomable-image" tabindex="0" role="button" aria-label="Ampliar imagem do botão de exportação do relatório" />
+                <img src="../assets/Exemplo%20bot%C3%A3o%20exportar%20relat%C3%B3rio.png" alt="Botão gerado pelo código de automação para exportar relatório em CSV da Educação Profissional" class="zoomable-image" tabindex="0" role="button" aria-label="Ampliar imagem do botão de exportação do relatório" />
                 <figcaption>Exemplo do botão gerado para exportar os relatórios em CSV, já no padrão necessário para a ferramenta de pendências.</figcaption>
             </figure>
         </section>

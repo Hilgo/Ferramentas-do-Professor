@@ -18,6 +18,69 @@ menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () 
   menuButton?.setAttribute('aria-expanded', 'false');
 }));
 
+const expandDisclosureTarget = (hash) => {
+  if (!hash?.startsWith('#')) return;
+  const target = document.getElementById(hash.slice(1));
+  const disclosure = target?.matches('details.guide-disclosure')
+    ? target
+    : target?.closest('details.guide-disclosure');
+  if (disclosure) disclosure.open = true;
+};
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) expandDisclosureTarget(link.getAttribute('href'));
+});
+expandDisclosureTarget(window.location.hash);
+window.addEventListener('hashchange', () => expandDisclosureTarget(window.location.hash));
+
+const topbar = document.querySelector('.topbar');
+if (topbar) {
+  let previousScrollY = window.scrollY;
+  let downwardDistance = 0;
+  let upwardDistance = 0;
+  let scrollFramePending = false;
+  let keyboardNavigationActive = false;
+
+  document.addEventListener('keydown', () => { keyboardNavigationActive = true; }, true);
+  document.addEventListener('pointerdown', () => { keyboardNavigationActive = false; }, true);
+
+  const updateTopbarVisibility = () => {
+    const currentScrollY = window.scrollY;
+    const delta = currentScrollY - previousScrollY;
+    previousScrollY = currentScrollY;
+
+    const menuIsOpen = topbar.querySelector('nav.is-open');
+    const headerHasKeyboardFocus = keyboardNavigationActive
+      && topbar.contains(document.activeElement)
+      && document.activeElement !== document.body;
+
+    if (currentScrollY <= topbar.offsetHeight || menuIsOpen || headerHasKeyboardFocus) {
+      topbar.classList.remove('is-hidden');
+      downwardDistance = 0;
+      upwardDistance = 0;
+    } else if (delta > 0) {
+      downwardDistance += delta;
+      upwardDistance = 0;
+      if (downwardDistance >= 14) topbar.classList.add('is-hidden');
+    } else if (delta < 0) {
+      upwardDistance -= delta;
+      downwardDistance = 0;
+      if (upwardDistance >= 8) topbar.classList.remove('is-hidden');
+    }
+
+    scrollFramePending = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (scrollFramePending) return;
+    scrollFramePending = true;
+    window.requestAnimationFrame(updateTopbarVisibility);
+  }, { passive: true });
+
+  topbar.addEventListener('focusin', () => topbar.classList.remove('is-hidden'));
+}
+
 const controls = document.querySelector('.accessibility-controls');
 const textSelector = 'h1, h2, h3, h4, p, a, button, li, figcaption, span, strong, b, label';
 const textElements = [...document.querySelectorAll(textSelector)];
@@ -57,9 +120,12 @@ const closeDialog = (dialog, trigger) => {
   trigger?.focus();
 };
 
-document.querySelectorAll('.zoomable-image, .permission-images img').forEach((image) => {
+document.querySelectorAll('.permission-images img').forEach((image) => {
   image.loading = 'lazy';
   image.decoding = 'async';
+});
+
+document.querySelectorAll('.zoomable-image, .permission-images img:not(.no-zoom)').forEach((image) => {
   image.classList.add('zoomable-image');
   image.tabIndex = 0;
   image.setAttribute('role', 'button');

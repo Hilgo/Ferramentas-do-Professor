@@ -8,7 +8,7 @@ O site é uma página estática, sem framework ou processo de compilação. Est�
 
 ## Recursos
 
-- **Scripts para o navegador:** códigos Tampermonkey que adicionam melhorias e automações a páginas usadas na rotina escolar. A página inclui instalação, permissões, atualização e exemplos ilustrados.
+- **Códigos de automação para páginas escolares:** recursos Tampermonkey que acrescentam melhorias à Sala do Futuro e à plataforma Educação Profissional, usadas por docentes da rede estadual paulista. A página inclui instalação, permissões, atualização e exemplos ilustrados.
 - **Pendências de atividades:** organiza relatórios de conclusão da Educação Profissional para ajudar a identificar o que ainda precisa de acompanhamento. [Abrir ferramenta](https://pendencias-atividades.onrender.com/).
 - **Planejamento semanal:** auxilia a organizar uma base de planejamento para o Ensino Médio Técnico. [Abrir ferramenta](https://automatizar-planejamento-de-aula.onrender.com/).
 

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Conheça e instale códigos Tampermonkey que ajudam em tarefas docentes, com instruções de uso e atualização.">
-    <title>Scripts para o navegador | Ferramentas do Professor</title>
+    <title>Códigos de automação para páginas escolares | Ferramentas do Professor</title>
     <link rel="icon" type="image/png" href="../assets/icons/Icone Ferramentas do Professor.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,14 +145,88 @@
 
         .script-list {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            align-items: stretch;
             gap: 16px;
             margin-top: 28px
         }
 
         .script-card {
+            display: flex;
+            min-width: 0;
+            box-sizing: border-box;
+            flex-direction: column;
             padding: 25px;
             background: #f3e3bd
+        }
+
+        .script-card:target {
+            outline: 3px solid var(--orange);
+            outline-offset: 4px
+        }
+
+        .script-card-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px
+        }
+
+        .guide-disclosure {
+            border-top: 1px solid #d6ddd6;
+            padding-top: 16px;
+            margin-top: 26px
+        }
+
+        .guide-disclosure > summary {
+            cursor: pointer;
+            font: 700 25px/1.15 Fraunces, serif;
+            letter-spacing: -.03em;
+            color: var(--ink)
+        }
+
+        .guide-disclosure > summary:focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: 5px
+        }
+
+        @supports selector(details::details-content) {
+            .guide-disclosure::details-content {
+                opacity: 0;
+                transition: opacity 220ms ease, content-visibility 220ms allow-discrete
+            }
+
+            .guide-disclosure[open]::details-content {
+                opacity: 1
+            }
+        }
+
+        @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+            .guide-disclosure {
+                interpolate-size: allow-keywords
+            }
+
+            .guide-disclosure::details-content {
+                block-size: 0;
+                overflow: clip;
+                transition: block-size 220ms ease, opacity 220ms ease, content-visibility 220ms allow-discrete
+            }
+
+            .guide-disclosure[open]::details-content {
+                block-size: auto
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .guide-disclosure::details-content {
+                transition: none
+            }
+        }
+
+        .guide-disclosure[open] > summary {
+            margin-bottom: 14px
         }
 
         .script-card h3 {
@@ -163,25 +237,14 @@
 
         .script-card p {
             font-size: 14px;
-            line-height: 1.5;
-            min-height: 82px
+            line-height: 1.5
         }
 
         .script-card .button {
+            align-self: center;
+            margin-top: auto;
             font-size: 13px;
             padding: 12px 16px
-        }
-
-        .tip {
-            margin: 16px 0 0;
-            padding: 13px;
-            background: #fff8e8;
-            font-size: 13px;
-            line-height: 1.45
-        }
-
-        .script-card .tip + .button {
-            margin-top: 16px
         }
 
         @media(max-width:600px) {
@@ -199,35 +262,65 @@
 </head>
 
 <body>
-    <header class="topbar"><a class="brand" href="../index.html"><img class="brand-mark"
-                src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a></header>
+    <header class="topbar detail-topbar">
+        <a class="brand" href="../index.html"><img class="brand-mark"
+                src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a>
+        <div class="accessibility-controls" role="group" aria-label="Opções de acessibilidade">
+            <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto">A−</button>
+            <button type="button" data-font="increase" aria-label="Aumentar tamanho do texto">A+</button>
+            <button type="button" data-contrast aria-pressed="false">Alto contraste</button>
+        </div>
+        <a class="nav-github" href="https://github.com/Hilgo/Ferramentas-do-Professor" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+    </header>
     <main class="detail"><a class="back" href="../index.html#ferramentas">← Todas as ferramentas</a>
-        <p class="eyebrow">01 · SCRIPTS PARA O DIA A DIA</p>
-        <h1>Pequenas melhorias que fazem diferença.</h1>
-        <p>Estes recursos adicionam atalhos e melhorias a sites usados na rotina. Não é preciso saber programar para
-            usá-los.</p>
+        <p class="eyebrow">01 · AUTOMAÇÕES PARA PÁGINAS ESCOLARES</p>
+        <h1>Mais praticidade nas plataformas da rotina escolar.</h1>
+        <p>Estes códigos de automação acrescentam atalhos e melhorias às páginas usadas por professores da rede pública
+            estadual de São Paulo. Foram criados para a <a href="https://saladofuturoprofessor.educacao.sp.gov.br/" target="_blank" rel="noopener">Sala do Futuro</a> e a plataforma do Ensino Médio Técnico, a <a href="https://educacaoprofissional.educacao.sp.gov.br/" target="_blank" rel="noopener">Educação Profissional</a>. Não é preciso saber programar para usá-los.</p>
         <section class="plain-language">
-            <h2>Antes de começar: o que são extensões e scripts?</h2>
+            <h2>O que são códigos de automação?</h2>
             <p>Uma <strong>extensão de navegador</strong> é um pequeno complemento instalado no Chrome ou Edge para
-                acrescentar uma função nova ao navegador — como se fosse instalar um aplicativo pequeno dentro dele.</p>
-            <p>O <strong>Tampermonkey</strong> é uma extensão gratuita que permite instalar e executar
-                <strong>scripts</strong>. Scripts são pequenos códigos, criados para realizar uma tarefa específica
-                automaticamente ou melhorar uma página. Aqui, eles ajudam em tarefas da rotina docente.</p>
+                acrescentar recursos a ele. O <strong>Tampermonkey</strong> é uma extensão gratuita que executa os
+                códigos de automação nas páginas correspondentes. No Tampermonkey, esses códigos aparecem com o nome
+                técnico <strong>scripts</strong>.</p>
         </section>
-        <section class="script-status" aria-labelledby="status-title">
-            <div>
-                <p class="eyebrow">CONFIRMAÇÃO</p>
-                <h2 id="status-title">Como saber se o código está funcionando?</h2>
-                <p>Quando um código é identificado na página atual, o ícone do Tampermonkey exibe uma notificação vermelha com um número. Isso indica que há um código para ser executado naquela página e que ele foi carregado.</p>
-                <p>Se essa notificação não aparecer, recarregue a página do navegador. Se o problema continuar, entre em contato pelo <a href="mailto:lucasstabile@professor.educacao.sp.gov.br">e-mail</a>.</p>
+        <section class="install-guide" aria-labelledby="choose-code-title">
+            <h2 id="choose-code-title">Escolha o que você quer fazer</h2>
+            <p>Veja um resumo de cada automação e abra “Como funciona” para consultar mais detalhes.</p>
+            <p class="permission-note"><strong>Primeira vez?</strong> Instale o Tampermonkey e siga o <a href="#como-instalar">guia de instalação em 4 passos</a> antes de escolher um código.</p>
+            <div class="script-list">
+                <article class="script-card" id="lancamento-notas-planilha" tabindex="-1">
+                    <h3>Lançar notas por planilha</h3>
+                    <p>Para a Sala do Futuro. Insere notas a partir dos nomes e valores copiados de uma planilha.</p>
+                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/lan%C3%A7ar_notas_planilha.user.js">Instalar código de automação ↗</a>
+                    <div class="script-card-links"><a class="secondary-link" href="#detalhes-lancamento-notas">Como funciona</a></div>
+                </article>
+                <article class="script-card" id="melhorias-educacao-profissional" tabindex="-1">
+                    <h3>Melhorias da Educação Profissional</h3>
+                    <p>Para o Ensino Médio Técnico. Cria atalhos e reúne links para relatórios da Educação Profissional.</p>
+                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_navegacao.user.js">Instalar código de automação ↗</a>
+                    <div class="script-card-links"><a class="secondary-link" href="#detalhes-educacao-profissional">Como funciona</a></div>
+                </article>
+                <article class="script-card" id="download-arvore-materiais" tabindex="-1">
+                    <h3>Baixar materiais em lote</h3>
+                    <p>Na Árvore de Materiais da plataforma Educação Profissional, permite selecionar vários arquivos e baixá-los juntos em um ZIP.</p>
+                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_arvore_materiais.user.js">Instalar código de automação ↗</a>
+                    <div class="script-card-links"><a class="secondary-link" href="#detalhes-download-materiais">Como funciona</a></div>
+                </article>
+                <article class="script-card" id="fechamento-avaliacoes" tabindex="-1">
+                    <h3>Facilitar o fechamento de avaliações</h3>
+                    <p>Na Sala do Futuro, ajuda a arredondar notas durante o fechamento das avaliações.</p>
+                    <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/melhorias_fechamento.user.js">Instalar código de automação ↗</a>
+                    <div class="script-card-links"><a class="secondary-link" href="#detalhes-fechamento-avaliacoes">Como funciona</a></div>
+                </article>
             </div>
-            <figure class="permission-images width-auto">
-                <img src="../assets/Script%20Identificado.png" alt="Ícone do Tampermonkey com uma notificação vermelha de número um, indicando que um código foi identificado na página">
-                <figcaption>A notificação vermelha indica que há um código identificado na página.</figcaption>
-            </figure>
         </section>
-        <section class="install-guide">
-            <h2>Como instalar em 4 passos</h2>
+        <section class="install-guide" aria-labelledby="guide-section-title">
+            <h2 id="guide-section-title">Dúvidas e orientações</h2>
+            <p>Abra os tópicos para ver instruções de instalação, funcionamento e atualização das automações.</p>
+        <details class="install-guide guide-disclosure" id="como-instalar" open>
+            <summary>Como instalar em 4 passos</summary>
+            <p class="permission-note"><strong>Atenção ao usar o Chrome com a conta institucional:</strong> a conta Google de professor pode aplicar regras que impedem a instalação de extensões, mesmo em um computador pessoal. Para usar o Tampermonkey, você pode abrir o <strong>Microsoft Edge</strong>, que não recebe essa restrição da conta Google do Chrome, ou usar o <strong>Chrome sem entrar no perfil do navegador com a conta institucional</strong>.</p>
             <div class="steps">
                 <div class="step"><span class="step-number">1</span>
                     <div><strong>Instale o Tampermonkey</strong>
@@ -241,7 +334,7 @@
                     </div>
                 </div>
                 <div class="step"><span class="step-number">2</span>
-                    <div><strong>Autorize a execução de scripts (Edge)</strong>
+                    <div><strong>Autorize a execução dos códigos (Edge)</strong>
                         <p>No canto superior direito do Edge, clique no ícone de extensões. Ao lado de Tampermonkey,
                             clique nos três pontos e selecione <strong>Gerenciar extensão</strong>.
                         Essa configuração é similar em outros navegadores</p>
@@ -258,13 +351,19 @@
                             </figure>
                         </div>
                         <p class="permission-note"><strong>Importante:</strong> nessa página, ative a opção “Permitir
-                            Scripts de Usuário”. Ela é necessária para que os scripts desta página funcionem. Instale
-                            apenas scripts de fontes em que você confia.</p>
+                            Scripts de Usuário”. Essa opção é necessária para que os códigos de automação funcionem.
+                            Instale códigos apenas de fontes em que você confia.</p>
                     </div>
                 </div>
                 <div class="step"><span class="step-number">3</span>
-                    <div><strong>Escolha um dos scripts abaixo</strong>
-                        <p>Clique em “Instalar script”. O Tampermonkey abrirá uma tela de confirmação.</p>
+                    <div><strong>Escolha um dos códigos abaixo</strong>
+                        <p>Clique nos links abaixo ou em “Instalar código de automação” nos cards acima. O Tampermonkey abrirá uma tela de confirmação.</p>
+                        <ul>
+                            <li><a href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/lan%C3%A7ar_notas_planilha.user.js"> Lançamento de notas por Planilha</a></li>
+                            <li><a href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_navegacao.user.js"> Melhorias da Educação Profissional</a></li>
+                            <li><a href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_arvore_materiais.user.js"> Baixar Materiais em lote</a></li>
+                            <li><a href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/melhorias_fechamento.user.js"> Facilitar o fechamento de avaliações</a></li>
+                        </ul>
                     </div>
                 </div>
                 <div class="step"><span class="step-number">4</span>
@@ -274,48 +373,24 @@
                     </div>
                 </div>
             </div>
-        </section>
-        <section class="install-guide">
-            <h2>Escolha o código de que você precisa</h2>
-            <p class="permission-note"><strong>Observação:</strong> após instalar a extensão Tampermonkey, abra o script desejado e confirme a instalação no próprio painel da extensão para que ele passe a funcionar corretamente na página correspondente.</p>
-            <div class="script-list">
-                <article class="script-card">
-                    <h3>Lançamento de notas por planilha</h3>
-                    <p>Ajuda a lançar notas diretamente no site da Sala do Futuro usando os dados de uma planilha.</p>
-                    <a class="button button-primary"
-                        href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/lan%C3%A7ar_notas_planilha.user.js">Instalar
-                        script ↗</a>
-                </article>
-                <article class="script-card">
-                    <h3>Melhorias da Educação Profissional</h3>
-                    <p>Melhora a navegação no portal da Educação Profissional para professores do Ensino Médio Técnico.</p>
-                    <p class="tip"><strong>Dica:</strong> para abrir muitos links de uma vez em abas separadas, você
-                        pode usar uma extensão como a <a href="https://microsoftedge.microsoft.com/addons/detail/bulk-url-opener/lfegemeopehmdopgogkofgchjflkhjlb"
-                            target="_blank" rel="noopener">Bulk URL Opener</a> no Microsoft Edge.</p><a
-                        class="button button-primary"
-                        href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_navegacao.user.js">Instalar
-                        script ↗</a>
-                </article>
-                <article class="script-card">
-                    <h3>Download em lote na Árvore de Materiais</h3>
-                    <p>Permite selecionar e baixar vários materiais de aula de uma vez, organizando os arquivos por componente curricular, bimestre, semana e formato.</p>
-                    <a class="button button-primary"
-                        href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_arvore_materiais.user.js">Instalar
-                        script ↗</a>
-                </article>
-                <article class="script-card">
-                    <h3>Melhorias no fechamento de avaliações</h3>
-                    <p>Facilita o processo de fechamento de avaliações na Sala do Futuro, automatizando etapas repetitivas e otimizando o fluxo de trabalho.</p>
-                    <a class="button button-primary"
-                        href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Sala%20do%20Futuro/melhorias_fechamento.user.js">Instalar
-                        script ↗</a>
-                </article>
+        </details>
+        <details class="install-guide guide-disclosure" id="confirmacao-codigo" open>
+            <summary id="status-title">Como saber se o código está funcionando?</summary>
+            <div class="script-status">
+                <div>
+                    <p class="eyebrow">CONFIRMAÇÃO</p>
+                    <p>Quando um código é identificado na página atual, o ícone do Tampermonkey exibe uma notificação vermelha com um número. Isso indica que há um código para ser executado naquela página e que ele foi carregado.</p>
+                    <p>Se essa notificação não aparecer, recarregue a página do navegador. Se o problema continuar, entre em contato pelo <a href="mailto:lucasstabile@professor.educacao.sp.gov.br">e-mail</a>.</p>
+                </div>
+                <figure class="permission-images width-auto">
+                    <img class="no-zoom" src="../assets/Script%20Identificado.png" alt="Ícone do Tampermonkey com uma notificação vermelha de número um, indicando que um código foi identificado na página">
+                    <figcaption>A notificação vermelha com um número indica que há um código identificado na página.</figcaption>
+                </figure>
             </div>
-        </section>
-
-        <section class="install-guide">
-            <h2>Como funciona o lançamento por planilha</h2>
-            <p>Esse script foi pensado para o ambiente da <a href="https://saladofuturoprofessor.educacao.sp.gov.br/" target="_blank" rel="noopener">Sala do Futuro</a>, especialmente na tela de <strong>Diário de Classe → Lançamento de avaliações → Editar notas</strong>. Quando ativado, ele cria um botão de <strong>Lançamento por planilha</strong> na própria interface de notas.</p>
+        </details>
+        <details class="install-guide guide-disclosure" id="detalhes-lancamento-notas" open>
+            <summary>Como funciona o lançamento por planilha</summary>
+            <p>Esse código de automação foi criado para a <a href="https://saladofuturoprofessor.educacao.sp.gov.br/" target="_blank" rel="noopener">Sala do Futuro</a>, especialmente na tela de <strong>Diário de Classe → Lançamento de avaliações → Editar notas</strong>. Quando ativado, ele cria um botão de <strong>Lançamento por planilha</strong> na própria interface de notas.</p>
 
             <div class="permission-images">
                 <figure>
@@ -325,28 +400,28 @@
                 </figure>
                 <figure>
                     <img src="../assets/Exemplo%20de%20lan%C3%A7amento%20de%20notas%20por%20planilha.png"
-                        alt="Janela do script com espaço para colar a planilha com nome e nota">
+                        alt="Janela do código de automação com espaço para colar a planilha com nome e nota">
                     <figcaption>Ao clicar no botão, uma janela abre para você colar a planilha contendo nome e nota.</figcaption>
                 </figure>
             </div>
 
-            <p class="permission-note"><strong>Formato esperado:</strong> a planilha deve conter apenas os dados de nome e nota, sem título na primeira linha. O script lê cada linha, identifica o aluno e aplica a nota correspondente ao nome.</p>
+            <p class="permission-note"><strong>Formato esperado:</strong> a planilha deve conter apenas os dados de nome e nota, sem título na primeira linha. O código lê cada linha, identifica o aluno e aplica a nota correspondente ao nome.</p>
 
-            <p><strong>Para copiar:</strong> selecione os nomes e as notas correspondentes na planilha e copie com <strong>Ctrl + C</strong> no Windows. Depois cole na janela do script para que ele possa identificar cada aluno e aplicar a nota correta.</p>
+            <p><strong>Para copiar:</strong> selecione os nomes e as notas correspondentes na planilha e copie com <strong>Ctrl + C</strong> no Windows. Depois cole na janela do código para que ele possa identificar cada aluno e aplicar a nota correta.</p>
 
             <div class="permission-images">
                 <figure>
                     <img src="../assets/Exemplo%20de%20lista%20para%20copiar.png"
-                        alt="Exemplo de lista com nome e nota pronta para colar no script">
+                        alt="Exemplo de lista com nome e nota pronta para colar no código de automação">
                     <figcaption>Exemplo de uma lista pronta para colar: nome da pessoa e a nota da avaliação, sem cabeçalho.</figcaption>
                 </figure>
             </div>
 
             <p><strong>Importante:</strong> os nomes precisam ser exatos para que a nota seja aplicada corretamente. Se houver qualquer diferença no nome, como acentos, espaços, letras maiúsculas/minúsculas ou escrita diferente, a busca não encontrará o aluno e a nota não será lançada.</p>
-        </section>
-        <section class="install-guide">
-            <h2>Como funciona o script de melhorias no fechamento de avaliações</h2>
-            <p>Este script foi desenvolvido para facilitar o fechamento de avaliações na <a href="https://saladofuturoprofessor.educacao.sp.gov.br/" target="_blank" rel="noopener">Sala do Futuro</a>.</p>
+        </details>
+        <details class="install-guide guide-disclosure" id="detalhes-fechamento-avaliacoes" open>
+            <summary>Como funciona o código de melhorias no fechamento de avaliações</summary>
+            <p>Este código de automação foi desenvolvido para facilitar o fechamento de avaliações na <a href="https://saladofuturoprofessor.educacao.sp.gov.br/" target="_blank" rel="noopener">Sala do Futuro</a>.</p>
             <p>Uma das principais funcionalidades é o botão de <strong>Arredondar notas</strong>, que permite ajustar rapidamente as notas dos alunos para valores inteiros ou com uma casa decimal, conforme necessário.</p>
             <p>O arredondamento é realizado da seguinte forma: notas com decimais maior ou igual a 0,5 é ajustado para o próximo valor. Exemplo: 4,5 -> 5.0   4,4 -> 4.0 </p>
             <div class="permission-images">
@@ -356,19 +431,20 @@
                 </figure>
             </div>
         
-            <p class="permission-note"><strong>Importante:</strong> o script foi projetado para funcionar apenas na tela de fechamento de avaliações da Sala do Futuro. Certifique-se de revisar os ajustes antes de finalizar o processo.</p>
-        </section>
-        <section class="install-guide">
-            <h2>Educação Profissional: melhorias específicas para a rotina do professor</h2>
-            <p>Esse script é voltado especialmente para quem atua no <strong>Ensino Médio Técnico</strong> e usa o portal da <a href="https://educacaoprofissional.educacao.sp.gov.br/" target="_blank" rel="noopener">Educação Profissional</a> no dia a dia. Ele foi pensado para reduzir a quantidade de cliques, facilitar a navegação e criar atalhos mais diretos para informações e relatórios que costumam ser repetitivos.</p>
-            <p>Uma das principais melhorias é a exportação de relatórios em CSV: o script permite nomear a turma e fazer o download em um formato como <strong>TURMA_Disciplina_Bimestre</strong>. Esse padrão foi pensado para conversar diretamente com a ferramenta <a href="./atividades.html" target="_blank" rel="noopener">Pendências de atividades</a>, que usa esse mesmo formato para gerar relatórios agregados, organizando os dados de forma mais rápida e consistente.</p>
-            <p>Em meu repositório do GitHub, eu comento cada funcionalidade e explico como elas foram pensadas na prática: <a href="https://github.com/Hilgo/Scripts-Tampermonkey#-script-melhorias-de-navega%C3%A7%C3%A3o---educa%C3%A7%C3%A3o-profissional" target="_blank" rel="noopener">ver documentação e detalhes do script ↗</a></p>
+            <p class="permission-note"><strong>Importante:</strong> o código foi projetado para funcionar apenas na tela de fechamento de avaliações da Sala do Futuro. Certifique-se de revisar os ajustes antes de finalizar o processo.</p>
+        </details>
+        <details class="install-guide guide-disclosure" id="detalhes-educacao-profissional" open>
+            <summary>Educação Profissional: melhorias para a rotina do professor</summary>
+            <p>Este código de automação é voltado especialmente para professores da rede pública estadual que atuam no <strong>Ensino Médio Técnico</strong> e usam o portal da <a href="https://educacaoprofissional.educacao.sp.gov.br/" target="_blank" rel="noopener">Educação Profissional</a>. Ele reduz cliques, facilita a navegação e cria atalhos para informações e relatórios frequentes.</p>
+            <p class="permission-note"><strong>Dica:</strong> os atalhos podem reunir vários links. A extensão <a href="https://microsoftedge.microsoft.com/addons/detail/bulk-url-opener/lfegemeopehmdopgogkofgchjflkhjlb" target="_blank" rel="noopener">Bulk URL Opener</a> para Microsoft Edge permite abrir esses links em abas separadas.</p>
+            <p>Uma das principais melhorias é a exportação de relatórios em CSV: o código permite nomear a turma e baixar o arquivo em um formato como <strong>TURMA_Disciplina_Bimestre</strong>. Esse padrão funciona com a ferramenta <a href="./atividades.html" target="_blank" rel="noopener">Pendências de atividades</a>, que usa esse mesmo formato para organizar os dados.</p>
+            <p>No GitHub, explico cada funcionalidade e como ela foi pensada na prática: <a href="https://github.com/Hilgo/Scripts-Tampermonkey#-script-melhorias-de-navega%C3%A7%C3%A3o---educa%C3%A7%C3%A3o-profissional" target="_blank" rel="noopener">ver documentação e detalhes do código ↗</a></p>
 
             <div class="permission-images">
                 <figure>
                     <img src="../assets/Exemplo%20melhorias%20navega%C3%A7%C3%A3o%20disciplina.png"
                         alt="Exemplo de melhorias de navegação na página de disciplina do portal da Educação Profissional">
-                    <figcaption>O script adiciona botões e atalhos diretamente na página de disciplina para facilitar o acesso às opções mais usadas.</figcaption>
+                    <figcaption>O código adiciona botões e atalhos diretamente na página de disciplina para facilitar o acesso às opções mais usadas.</figcaption>
                 </figure>
                 <figure>
                     <img src="../assets/links%20de%20relat%C3%B3rios%20de%20conclus%C3%A3o%20de%20atividades.png"
@@ -381,23 +457,23 @@
                 <figure>
                     <img src="../assets/Janela%20com%20links%20diretos%20para%20relat%C3%B3rio%20de%20conclus%C3%A3o%20de%20atividades.png"
                         alt="Janela com links diretos para relatório de conclusão de atividades no portal da Educação Profissional">
-                    <figcaption>Em alguns cenários, o script abre uma janela com links diretos para relatórios e ações frequentes, reduzindo tempo e esforço de navegação.</figcaption>
+                    <figcaption>Em alguns cenários, o código abre uma janela com links diretos para relatórios e ações frequentes, reduzindo tempo e esforço de navegação.</figcaption>
                 </figure>
             </div>
-        </section>
-        <section class="install-guide">
-            <h2>Como funciona o download na Árvore de Materiais</h2>
-            <p>Na página de materiais da <a href="https://educacaoprofissional.educacao.sp.gov.br/" target="_blank" rel="noopener">Educação Profissional</a>, o script adiciona o botão <strong>Baixar vários arquivos</strong>. Com ele, você pode escolher materiais individualmente ou filtrar por formato, como PDF e PPTX, e baixar os itens selecionados juntos em um arquivo ZIP.</p>
+        </details>
+        <details class="install-guide guide-disclosure" id="detalhes-download-materiais" open>
+            <summary>Como funciona o download na Árvore de Materiais</summary>
+            <p>Na página de materiais da <a href="https://educacaoprofissional.educacao.sp.gov.br/" target="_blank" rel="noopener">Educação Profissional</a>, o código adiciona o botão <strong>Baixar vários arquivos</strong>. Com ele, você pode escolher materiais individualmente ou filtrar por formato, como PDF e PPTX, e baixar os itens selecionados juntos em um arquivo ZIP.</p>
             <p>Os arquivos ficam mais fáceis de identificar: o nome inclui o componente curricular, o bimestre, a semana e o formato. Por exemplo: <strong>Programação Mobile - 4º Bimestre - Semana 28 - PDF.zip</strong>.</p>
-            <p class="permission-note"><strong>Dica:</strong> o script considera os materiais carregados na página. Role a árvore para carregar os itens desejados antes de abrir a seleção para download.</p>
+            <p class="permission-note"><strong>Dica:</strong> o código considera os materiais carregados na página. Role a árvore para carregar os itens desejados antes de abrir a seleção para download.</p>
             <div class="permission-images">
                 <figure>
-                    <img src="../assets/Baixar%20v%C3%A1rios%20arquivos%20%C3%A1rvore%20de%20materiais.png" alt="Botão e janela do script para selecionar e baixar vários materiais da árvore de materiais">
+                    <img src="../assets/Baixar%20v%C3%A1rios%20arquivos%20%C3%A1rvore%20de%20materiais.png" alt="Botão e janela do código de automação para selecionar e baixar vários materiais da árvore de materiais">
                     <figcaption>O botão “Baixar vários arquivos” abre a seleção dos materiais disponíveis na página.</figcaption>
                 </figure>
             </div>
 
-            <p class="permission-note"><strong>Observação sobre downloads:</strong> conforme a configuração do navegador, o arquivo pode ser salvo automaticamente ou o navegador pode abrir uma janela para escolher o local. Se o nome sugerido pelo script for substituído por um nome aleatório, verifique no Tampermonkey a opção Downloads (BETA) → Download Mode → Native e possíveis extensões de gerenciamento de downloads do seu navegador.</p>
+            <p class="permission-note"><strong>Observação sobre downloads:</strong> conforme a configuração do navegador, o arquivo pode ser salvo automaticamente ou o navegador pode abrir uma janela para escolher o local. Se o nome sugerido pelo código for substituído por um nome aleatório, verifique no Tampermonkey a opção Downloads (BETA) → Download Mode → Native e possíveis extensões de gerenciamento de downloads do seu navegador.</p>
         
             <div class="permission-images">
                 <figure>
@@ -405,10 +481,10 @@
                     <figcaption>Tela do Tampermonkey para permissão de download, necessária para baixar os arquivos com nomenclatura mais clara.</figcaption>
                 </figure>
             </div>
-        </section>
+        </details>
 
-        <section class="install-guide update-guide" aria-labelledby="update-title">
-            <h2 id="update-title">Como atualizar os códigos que você já instalou</h2>
+        <details class="install-guide update-guide guide-disclosure" id="como-atualizar-codigos" open>
+            <summary>Como atualizar os códigos que você já instalou</summary>
             <p>Quando há melhorias ou correções em um código instalado, o Tampermonkey pode buscar a versão mais recente. Para conferir manualmente:</p>
             <div class="steps">
                 <div class="step"><span class="step-number">1</span><div><strong>Abra o Tampermonkey</strong><p>Clique no ícone do Tampermonkey no navegador e abra o painel onde aparecem os códigos instalados.</p></div></div>
@@ -423,6 +499,7 @@
                 </figure>
             </div>
             <p class="permission-note"><strong>Para instalar um código novo:</strong> a verificação da data atualiza códigos que já estão instalados. Para adicionar outro código que você ainda não usa, volte à seção correspondente nesta página e clique em “Instalar código”.</p>
+        </details>
         </section>
 
         <p style="margin-top:35px;font-size:14px"><a class="secondary-link"
