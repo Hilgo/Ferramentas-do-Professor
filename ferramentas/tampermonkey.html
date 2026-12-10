@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Conheça e instale códigos Tampermonkey que ajudam em tarefas docentes, com instruções de uso e atualização.">
-    <title>Códigos de automação para páginas escolares | Ferramentas do Professor</title>
+    <title>Códigos de automação para páginas escolares | Melhorias na Rotina Docente</title>
     <link rel="icon" type="image/png" href="../assets/icons/Icone Ferramentas do Professor.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,6 +229,16 @@
             margin-bottom: 14px
         }
 
+        .video-guide video {
+            display: block;
+            width: min(100%, 405px);
+            aspect-ratio: 9 / 16;
+            max-height: 70vh;
+            margin: 16px auto 0;
+            object-fit: contain;
+            background: #000
+        }
+
         .script-card h3 {
             font: 700 22px/1.05 Fraunces, serif;
             letter-spacing: -.03em;
@@ -264,7 +274,7 @@
 <body>
     <header class="topbar detail-topbar">
         <a class="brand" href="../index.html"><img class="brand-mark"
-                src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a>
+                src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Melhorias na<br><strong>Rotina Docente</strong></span></a>
         <div class="header-actions">
         <div class="accessibility-controls" role="group" aria-label="Opções de acessibilidade">
             <button type="button" data-font="decrease" aria-label="Diminuir tamanho do texto" title="Diminui a fonte da página">A−</button>
@@ -302,6 +312,7 @@
             <h2 id="choose-code-title">Escolha o que você quer fazer</h2>
             <p>Veja um resumo de cada automação e abra “Como funciona” para consultar mais detalhes.</p>
             <p class="permission-note"><strong>Primeira vez?</strong> Instale o Tampermonkey e siga o <a href="#como-instalar">guia de instalação em 4 passos</a> antes de escolher um código.</p>
+            <p class="permission-note"><strong>Você só precisa fazer a instalação uma vez por computador e navegador:</strong> instale o Tampermonkey e, depois, cada automação que quiser usar. Nas próximas vezes, os códigos já estarão disponíveis.</p>
             <div class="script-list">
                 <article class="script-card" id="lancamento-notas-planilha" tabindex="-1">
                     <h3>Lançar notas por planilha</h3>
@@ -311,13 +322,13 @@
                 </article>
                 <article class="script-card" id="melhorias-educacao-profissional" tabindex="-1">
                     <h3>Melhorias da Educação Profissional</h3>
-                    <p>Para o Ensino Médio Técnico. Cria atalhos e reúne links para relatórios da Educação Profissional.</p>
+                    <p>Para professores dos cursos técnicos do Ensino Médio. Cria atalhos e reúne links para relatórios da Educação Profissional.</p>
                     <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_navegacao.user.js" target="_blank" rel="noopener">Instalar código de automação ↗</a>
                     <div class="script-card-links"><a class="secondary-link" href="#detalhes-educacao-profissional">Como funciona</a></div>
                 </article>
                 <article class="script-card" id="download-arvore-materiais" tabindex="-1">
                     <h3>Baixar materiais em lote</h3>
-                    <p>Na Árvore de Materiais da plataforma Educação Profissional, permite selecionar vários arquivos e baixá-los juntos em um ZIP.</p>
+                    <p>Para professores dos cursos técnicos do Ensino Médio: permite baixar vários arquivos em sequência pela Árvore de Materiais da Educação Profissional.</p>
                     <a class="button button-primary" href="https://github.com/Hilgo/Scripts-Tampermonkey/raw/refs/heads/main/Educa%C3%A7%C3%A3o%20Profissional/melhorias_arvore_materiais.user.js" target="_blank" rel="noopener">Instalar código de automação ↗</a>
                     <div class="script-card-links"><a class="secondary-link" href="#detalhes-download-materiais">Como funciona</a></div>
                 </article>
@@ -332,6 +343,14 @@
         <section class="install-guide" aria-labelledby="guide-section-title">
             <h2 id="guide-section-title">Dúvidas e orientações</h2>
             <p>Abra os tópicos para ver instruções de instalação, funcionamento e atualização das automações.</p>
+        <details class="guide-disclosure video-guide" open>
+            <summary>Prefere assistir? Veja o vídeo de instalação e uso</summary>
+            <p>O vídeo mostra como instalar a extensão, adicionar os códigos de automação e utilizá-los nas páginas.</p>
+            <video controls preload="metadata" playsinline aria-label="Vídeo com instruções para instalar e utilizar as automações no Edge">
+                <source src="../assets/Como_Instalar_Automa%C3%A7%C3%B5es_Escolares_no_Edge.mp4" type="video/mp4">
+                Seu navegador não consegue reproduzir este vídeo. Tente abri-lo em outro navegador.
+            </video>
+        </details>
         <details class="install-guide guide-disclosure" id="como-instalar" open>
             <summary>Como instalar em 4 passos</summary>
             <p class="permission-note"><strong>Atenção ao usar o Chrome com a conta institucional:</strong> a conta Google de professor pode aplicar regras que impedem a instalação de extensões, mesmo em um computador pessoal. Para usar o Tampermonkey, você pode abrir o <strong>Microsoft Edge</strong>, que não recebe essa restrição da conta Google do Chrome, ou usar o <strong>Chrome sem entrar no perfil do navegador com a conta institucional</strong>.</p>
@@ -353,12 +372,12 @@
                             clique nos três pontos e selecione <strong>Gerenciar extensão</strong>.
                         Essa configuração é similar em outros navegadores</p>
                         <div class="permission-images">
-                            <figure><img src="../assets/gerenciar%20extens%C3%A3o.png"
+                            <figure><img data-image-title="Autorizando a execução dos códigos" src="../assets/gerenciar%20extens%C3%A3o.png"
                                     alt="Menu de extensões do Edge com a opção Gerenciar extensão destacada">
                                 <figcaption>Abra o menu do Tampermonkey e escolha
                                     “Gerenciar extensão”.</figcaption>
                             </figure>
-                            <figure><img src="../assets/Permitir%20Scripts%20de%20Usu%C3%A1rio.png"
+                            <figure><img data-image-title="Autorizando a execução dos códigos" src="../assets/Permitir%20Scripts%20de%20Usu%C3%A1rio.png"
                                     alt="Página de configurações do Tampermonkey no Edge com Permitir Scripts de Usuário destacado">
                                 <figcaption>Ative a chave “Permitir Scripts de Usuário”.
                                 </figcaption>
@@ -477,7 +496,7 @@
         </details>
         <details class="install-guide guide-disclosure" id="detalhes-download-materiais" open>
             <summary>Como funciona o download na Árvore de Materiais</summary>
-            <p>Na página de materiais da <a href="https://educacaoprofissional.educacao.sp.gov.br/" target="_blank" rel="noopener">Educação Profissional</a>, o código adiciona o botão <strong>Baixar vários arquivos</strong>. Com ele, você pode escolher materiais individualmente ou filtrar por formato, como PDF e PPTX, e baixar os itens selecionados juntos em um arquivo ZIP.</p>
+            <p>Na página de materiais da <a href="https://educacaoprofissional.educacao.sp.gov.br/" target="_blank" rel="noopener">Educação Profissional</a>, o código adiciona o botão <strong>Baixar vários arquivos</strong>. Com ele, você pode escolher materiais individualmente ou filtrar por formato, como PDF e PPTX, e baixar os itens selecionados. O navegador irá baixar os arquivos em sequência.</p>
             <p>Os arquivos ficam mais fáceis de identificar: o nome inclui o componente curricular, o bimestre, a semana e o formato. Por exemplo: <strong>Programação Mobile - 4º Bimestre - Semana 28 - PDF.zip</strong>.</p>
             <p class="permission-note"><strong>Dica:</strong> o código considera os materiais carregados na página. Role a árvore para carregar os itens desejados antes de abrir a seleção para download.</p>
             <div class="permission-images">
@@ -522,12 +541,13 @@
     </main>
     <footer class="site-footer" aria-label="Contato">
         <div>
-            <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Ferramentas<br><strong>do Professor</strong></span></a>
-            <p>Projetos abertos para apoiar quem ensina.</p>
+            <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/icons/Icone Ferramentas do Professor.png" alt="" aria-hidden="true"><span>Melhorias na<br><strong>Rotina Docente</strong></span></a>
+            <p>Desenvolvido por Lucas Palma Stabile.</p>
             <a class="footer-support-link" href="#pix-support">☕ Apoiar o projeto</a>
         </div>
         <div><p class="footer-title">PERFIS</p><div class="footer-links"><a href="https://github.com/Hilgo/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/lucas-palma-stabile" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
         <div><p class="footer-title">CONTATO</p><div class="footer-links"><a href="mailto:lucasstabile@professor.educacao.sp.gov.br">lucasstabile@professor.educacao.sp.gov.br</a></div></div>
+        <div class="footer-other-project"><p class="footer-title">MAIS FERRAMENTAS PARA PROFESSORES</p><a href="https://www.ferramentasdoprofessor.com.br/" target="_blank" rel="noopener">Conheça as ferramentas desenvolvidas pelo Prof. Alexandre Santos ↗</a></div>
     </footer>
     <a class="footer-support-link floating-support-link" href="#pix-support" hidden>☕ Apoiar o projeto</a>
     <script src="../script.js"></script>

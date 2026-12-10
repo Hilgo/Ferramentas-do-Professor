@@ -182,15 +182,45 @@ document.querySelectorAll('.zoomable-image, .permission-images img:not(.no-zoom)
   image.setAttribute('role', 'button');
   image.setAttribute('aria-label', `Ampliar imagem: ${image.alt}`);
   const open = () => {
+    const images = [...document.querySelectorAll('.zoomable-image')];
+    let imageIndex = images.indexOf(image);
     const dialog = document.createElement('dialog');
     dialog.className = 'image-dialog';
-    dialog.innerHTML = `<button class="image-dialog-close" type="button" aria-label="Fechar imagem ampliada">×</button><img src="${image.currentSrc || image.src}" alt="${image.alt}">`;
+    dialog.innerHTML = `<button class="image-dialog-close" type="button" aria-label="Fechar imagem ampliada">×</button><h2 class="image-dialog-title"></h2><figure class="image-dialog-figure"><button class="image-dialog-previous" type="button" aria-label="Imagem anterior">←</button><img alt=""><button class="image-dialog-next" type="button" aria-label="Próxima imagem">→</button><figcaption class="image-dialog-caption"></figcaption></figure>`;
     document.body.append(dialog);
+    const enlargedImage = dialog.querySelector('img');
+    const title = dialog.querySelector('.image-dialog-title');
+    const caption = dialog.querySelector('.image-dialog-caption');
+    const previousButton = dialog.querySelector('.image-dialog-previous');
+    const nextButton = dialog.querySelector('.image-dialog-next');
+    const showImage = (index) => {
+      imageIndex = Math.max(0, Math.min(index, images.length - 1));
+      const currentImage = images[imageIndex];
+      enlargedImage.src = currentImage.currentSrc || currentImage.src;
+      enlargedImage.alt = currentImage.alt;
+      title.textContent = currentImage.dataset.imageTitle
+        || currentImage.closest('details')?.querySelector(':scope > summary')?.textContent.trim()
+        || currentImage.closest('section')?.querySelector('h2')?.textContent.trim()
+        || '';
+      dialog.setAttribute('aria-label', title.textContent || currentImage.alt);
+      caption.textContent = currentImage.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+      title.hidden = !title.textContent;
+      caption.hidden = !caption.textContent;
+      previousButton.disabled = imageIndex === 0;
+      nextButton.disabled = imageIndex === images.length - 1;
+    };
+    previousButton.addEventListener('click', () => showImage(imageIndex - 1));
+    nextButton.addEventListener('click', () => showImage(imageIndex + 1));
+    showImage(imageIndex);
     dialog.showModal();
     dialog.querySelector('.image-dialog-close').focus();
     dialog.addEventListener('close', () => dialog.remove(), { once: true });
     dialog.addEventListener('click', (event) => { if (event.target === dialog) closeDialog(dialog, image); });
     dialog.querySelector('.image-dialog-close').addEventListener('click', () => closeDialog(dialog, image));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showImage(imageIndex - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); showImage(imageIndex + 1); }
+    });
   };
   image.addEventListener('click', open);
   image.addEventListener('keydown', (event) => {

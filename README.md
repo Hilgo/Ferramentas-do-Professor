@@ -1,8 +1,8 @@
-# Ferramentas do Professor
+# Melhorias na Rotina Docente
 
-Projeto pessoal de Lucas Palma Stabile para apresentar ferramentas gratuitas e independentes, criadas a partir de necessidades do cotidiano docente. A proposta é reduzir tarefas repetitivas de organização, planejamento e acompanhamento dos estudantes.
+Melhorias na Rotina Docente é um projeto pessoal de Lucas Palma Stabile que reúne ferramentas gratuitas e independentes, criadas a partir de necessidades do cotidiano docente. A proposta é reduzir tarefas repetitivas de organização, planejamento e acompanhamento dos estudantes.
 
-O site é uma página estática, sem framework ou processo de compilação. Está publicado em [ferramentas-do-professor.onrender.com](https://ferramentas-do-professor.onrender.com/).
+O site é uma página estática, sem framework ou processo de compilação. Está publicado em [melhorias-rotina-docente.onrender.com](https://melhorias-rotina-docente.onrender.com/).
 
 > As ferramentas não possuem vínculo oficial com a Secretaria da Educação ou com qualquer órgão governamental.
 
