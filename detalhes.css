@@ -146,6 +146,9 @@
 .hosting-notice { margin-top: 28px; padding: 20px 22px; border-left: 4px solid var(--yellow); background: #fff1d0; }
 .hosting-notice strong { font-size: 16px; }
 .hosting-notice p { margin: 8px 0 0; color: var(--ink); line-height: 1.55; }
+.hosting-notice figure { margin: 18px 0 0; }
+.hosting-notice img { display: block; width: 100%; height: auto; border: 1px solid #d6c89f; }
+.hosting-notice figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .login-guide, .script-status { margin-top: 45px; padding: 30px; background: #d8ebe2; }
 .login-guide h2, .script-status h2 { margin: 0 0 13px; font: 700 30px/1.08 Fraunces, serif; letter-spacing: -.04em; }
 .login-guide > p:not(.eyebrow), .script-status p { margin: 10px 0; line-height: 1.55; }
@@ -153,6 +156,10 @@
 .login-guide li { display: flex; gap: 14px; padding-top: 13px; border-top: 1px solid #bcd4ca; }
 .login-guide li > span { display: grid; width: 27px; height: 27px; flex: 0 0 27px; place-items: center; border-radius: 50%; background: var(--orange); color: #fff; font-size: 12px; font-weight: 700; }
 .login-guide li p { margin: 4px 0 0; line-height: 1.45; }
+.login-screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.login-screenshots figure { min-width: 0; margin: 0; }
+.login-screenshots img { display: block; width: 100%; height: auto; border: 1px solid #bcd4ca; cursor: zoom-in; }
+.login-screenshots figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.4; }
 .script-status { display: grid; grid-template-columns: 1fr 190px; gap: 30px; align-items: center; }
 .script-status figure { display: flex; margin: 0; align-items: center; flex-direction: column; text-align: center; }
 .script-status .permission-images { display: block; margin: 0; }
@@ -162,6 +169,7 @@
 
 @media(max-width:600px) {
     .login-guide, .script-status { padding: 24px 18px; }
+    .login-screenshots { grid-template-columns: 1fr; }
     .script-status { grid-template-columns: 1fr; }
     .script-status .permission-images { max-width: 210px; margin: auto; }
 }

@@ -2,6 +2,52 @@ const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('#menu');
 const toolMenu = document.querySelector('.nav-dropdown');
 const toolMenuToggle = document.querySelector('.nav-dropdown-toggle');
+
+const scriptMetadataCards = document.querySelectorAll('[data-script-meta]');
+const readScriptMetadata = async (card) => {
+  const installLink = card.querySelector('a.button-primary[href$=".user.js"]');
+  const metadata = card.querySelector('[data-script-meta]');
+  if (!installLink || !metadata) return;
+
+  try {
+    const sourceUrl = installLink.href.replace(
+      'https://github.com/Hilgo/Scripts-Tampermonkey/raw/',
+      'https://raw.githubusercontent.com/Hilgo/Scripts-Tampermonkey/',
+    );
+    const sourceResponse = await fetch(sourceUrl, { cache: 'no-cache' });
+    if (!sourceResponse.ok) throw new Error('Não foi possível consultar o código.');
+    const source = await sourceResponse.text();
+    const header = source.match(/^\/\/ ==UserScript==[\s\S]*?^\/\/ ==\/UserScript==/m)?.[0] ?? source.slice(0, 5000);
+    const version = header.match(/^\s*\/\/\s*@version\s+(.+?)\s*$/im)?.[1]?.trim();
+    const headerDate = header.match(/^\s*\/\/\s*@(?:date|updated|lastUpdated)\s+(.+?)\s*$/im)?.[1]?.trim();
+    if (!version) throw new Error('O cabeçalho não informa uma versão.');
+
+    let updatedAt = headerDate ? new Date(headerDate) : null;
+    if (!updatedAt || Number.isNaN(updatedAt.getTime())) {
+      const rawPath = new URL(installLink.href).pathname.split('/raw/refs/heads/main/')[1];
+      if (!rawPath) throw new Error('Não foi possível identificar o arquivo no repositório.');
+      const filePath = rawPath.split('/').map(decodeURIComponent).join('/');
+      const commitUrl = new URL('https://api.github.com/repos/Hilgo/Scripts-Tampermonkey/commits');
+      commitUrl.searchParams.set('path', filePath);
+      commitUrl.searchParams.set('per_page', '1');
+      const commitResponse = await fetch(commitUrl, {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-cache',
+      });
+      if (!commitResponse.ok) throw new Error('Não foi possível consultar a data de atualização.');
+      const commits = await commitResponse.json();
+      updatedAt = new Date(commits[0]?.commit?.committer?.date ?? commits[0]?.commit?.author?.date);
+    }
+    if (Number.isNaN(updatedAt.getTime())) throw new Error('A data de atualização não está disponível.');
+
+    const formattedDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'UTC' }).format(updatedAt);
+    metadata.textContent = `Versão ${version} · Atualizado em ${formattedDate}`;
+  } catch {
+    metadata.textContent = 'Não foi possível consultar a versão agora. Tente novamente mais tarde.';
+  }
+};
+scriptMetadataCards.forEach((card) => { void readScriptMetadata(card.closest('.script-card') ?? card); });
+
 const storage = {
   get(key, fallback) {
     try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
