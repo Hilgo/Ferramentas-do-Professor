@@ -16,7 +16,7 @@ O site é uma página estática, sem framework ou processo de compilação. Est�
 
 ```text
 .
-├── assets/                 # Imagens, ícones e QR code
+├── assets/                 # Imagens, vídeos, ícones e QR code
 ├── ferramentas/            # Páginas de apresentação dos recursos
 ├── scripts/check-site.mjs  # Verificações estáticas do projeto
 ├── AGENTS.md               # Diretrizes de contribuição e manutenção

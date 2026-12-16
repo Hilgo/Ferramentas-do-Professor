@@ -48,6 +48,48 @@ const readScriptMetadata = async (card) => {
 };
 scriptMetadataCards.forEach((card) => { void readScriptMetadata(card.closest('.script-card') ?? card); });
 
+document.querySelectorAll('[data-copy-card-link]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const card = button.closest('.script-card');
+    const status = card?.querySelector('[data-copy-status]');
+    if (!card?.id) return;
+
+    const shareUrl = new URL(window.location.href);
+    shareUrl.hash = card.id;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(shareUrl.href);
+      copied = true;
+    } catch {
+      const temporaryInput = document.createElement('textarea');
+      try {
+        temporaryInput.value = shareUrl.href;
+        temporaryInput.setAttribute('readonly', '');
+        temporaryInput.style.position = 'fixed';
+        temporaryInput.style.opacity = '0';
+        document.body.append(temporaryInput);
+        temporaryInput.select();
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        temporaryInput.remove();
+      }
+    }
+
+    const message = copied ? 'Link copiado!' : 'Não foi possível copiar o link.';
+    button.title = message;
+    button.setAttribute('aria-label', message);
+    if (status) status.textContent = copied
+      ? `Link para ${card.querySelector('h3')?.textContent.trim() ?? 'este código'} copiado para a área de transferência.`
+      : message;
+    window.setTimeout(() => {
+      button.title = 'Copiar link para este código';
+      button.setAttribute('aria-label', 'Copiar link para este código');
+    }, 2200);
+  });
+});
+
 const storage = {
   get(key, fallback) {
     try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
